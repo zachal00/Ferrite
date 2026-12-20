@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Tab</title>
+<link rel="stylesheet" href="resource:///newtab.css">
+<body>
+<aside>
+<h1><span class="orb"></span>Ferrite</h1><small class="label">GENERAL</small>
+<nav>
+<button class="active"><svg fill="none" stroke="#586175" stroke-width="2"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Dashboard</button>
+<button><svg fill="none" stroke="#586175" stroke-width="2"><path d="M5 3H19V21L12 16L5 21Z"/></svg>Favourites</button>
+<button><svg fill="none" stroke="#586175" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 6V12L16 14"/></svg>Focus timer</button>
+<button><svg fill="none" stroke="#586175" stroke-width="2"><path d="M3 5H21V21H3ZM3 10H21M8 2V7M16 2V7"/></svg>Calendar</button>
+<button><svg fill="none" stroke="#586175" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12H22M12 2Q2 12 12 22Q22 12 12 2"/></svg>World time</button>
+<button><svg fill="none" stroke="#586175" stroke-width="2"><path d="M4 3H20V15L14 21H4ZM14 21V15H20M8 8H16M8 12H13"/></svg>Notes</button>
+</nav>
+<div class="foot"><span id="date"></span><b id="clock"></b></div>
+</aside>
+<main>
+<header><div id="modes"><button>Overview</button><button>Focus</button><button>Notes</button></div>
+<button id="edit"><svg fill="none" stroke="#586175" stroke-width="2"><path d="M3 7H7M11 7H21M3 17H13M17 17H21"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Customise</button>
+<form action="https://duckduckgo.com/html/" role="search">
+<svg fill="none" stroke="#586175" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg>
+<input type="search" name="q" placeholder="Search with DuckDuckGo" aria-label="Search DuckDuckGo" required autofocus>
+<button aria-label="Search"><svg fill="none" stroke="#ffffff" stroke-width="2"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button></form></header>
+<div id="controls" hidden></div>
+<p id="empty" hidden>Choose Customise to show widgets here.</p>
+<div id="board">
+<section id="links">
+<div class="art">
+<svg preserveAspectRatio="none" viewBox="0 0 360 196" aria-hidden="true">
+<path fill="#b599c0" opacity=".4" d="M0 6 Q40 8 76 28 T197 58 L360 122 L0 110Z"/>
+<path fill="#ffd2dd" opacity=".55" d="M0 78 Q120 33 207 90 T360 64 V154 H0Z"/>
+<path fill="#fe9393" opacity=".35" d="M0 108 Q85 71 180 90 T360 56 V89 Q179 119 0 113Z"/>
+<path fill="#ffebcc" opacity=".54" d="M0 91 Q68 80 150 98 T340 96 Q216 120 107 97 L0 96Z"/>
+</svg>
+<span class="orb"></span><h2 id="hello">Welcome back</h2>
+</div>
+<div class="sites"><h3>Favourites</h3>
+<a href="https://www.bbc.co.uk/"><b>BBC</b>BBC News</a>
+<a href="https://en.wikipedia.org/"><b>W</b>Wikipedia</a>
+<a href="https://github.com/"><b>&lt;/&gt;</b>GitHub</a></div>
+</section>
+<section id="timer"><div class="wash"></div>
+<svg viewBox="0 0 230 130" class="track"><path fill="none" stroke="#ffffff" stroke-width="5" d="M-4 99C26 31 58 51 88 71S133 98 160 60S242 17 208 73S166 71 128 110S49 116 24 144"/></svg>
+<h3>Focus timer</h3><strong id="time">25:00</strong>
+<button id="start">Start</button><button id="reset">Reset</button>
+</section>
+<section><h3 id="month">Calendar</h3><div id="days"></div></section>
+<section><h3>World time</h3><small>Local hour by city</small><div id="bars"></div></section>
+<section id="note"><h3>Quick note</h3><textarea aria-label="Quick note" placeholder="Write something…"></textarea><small>This tab only</small></section>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const cards = Array.from($('board').children);
+const titles = ['Favourites','Focus timer','Calendar','World time','Quick note'];
+const nav = Array.from(document.querySelectorAll('nav button'));
+const defaults = '01234211110';
+let order, widths, colour, page = 0, editing = false, changed = false;
+
+function layout(code) {
+    order = code.slice(0,5).split('').map(Number);
+    widths = code.slice(5,10).split('').map(Number);
+    colour = Number(code[10]);
+    render();
+}
+function restoreLayout(code) {
+    if (!changed) layout(code);
+}
+function takeLayout() {
+    document.title = 'New Tab';
+    return order.join('') + widths.join('') + colour;
+}
+function save() {
+    changed = true;
+    document.title = 'New Tab ·';
+    setTimeout(() => { if(document.title === 'New Tab ·') document.title='New Tab' },500);
+    render();
+}
+function control(parent, text, label, action, disabled = false) {
+    const button = document.createElement('button');
+    button.textContent = text;
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    button.onclick = action;
+    button.disabled = disabled;
+    parent.appendChild(button);
+    return button;
+}
+function render() {
+    Array.from($('modes').children).forEach((button,i)=>{
+        const target=[0,2,5][i];
+        button.className=page===target?'active':'';
+        button.onclick=()=>nav[target].click();
+    });
+    document.body.className = ['blue','green','plum'][colour];
+    nav.forEach((node,i) => {
+        node.className = page === i ? 'active' : '';
+        node.firstChild.setAttribute('stroke', page === i ? ['#ed763e','#118365','#985bba'][colour] : '#434043');
+    });
+    $('edit').lastChild.nodeValue = editing ? 'Done' : 'Customise';
+    $('controls').hidden = !editing;
+    $('controls').textContent = '';
+    $('empty').hidden = editing || page!==0 || widths.some(Boolean);
+    if (editing) {
+        order.forEach((id,index) => {
+            const row = document.createElement('div');
+            const name = titles[id];
+            row.textContent = name;
+            const move = step => {
+                order.splice(index,1);
+                order.splice(index + step,0,id);
+                save();
+            };
+            control(row,'↑','Move '+name+' up',()=>move(-1),index===0);
+            control(row,'↓','Move '+name+' down',()=>move(1),index===4);
+            control(row,widths[id]===2?'Wide':'Small','Resize '+name,()=>{
+                widths[id] = widths[id]===2 ? 1 : 2;
+                save();
+            }, !widths[id]);
+            control(row,widths[id]?'Hide':'Show','Toggle '+name,()=>{
+                widths[id] = widths[id] ? 0 : 1;
+                save();
+            });
+            $('controls').appendChild(row);
+        });
+        control($('controls'),'Colour · '+['Coral','Green','Plum'][colour],'Cycle accent colour',()=>{colour=(colour+1)%3;save()});
+        control($('controls'),'Reset layout','Reset layout',()=>{layout(defaults);save()});
+    }
+    order.forEach(id => {
+        const card = cards[id];
+        card.hidden = page ? page!==id+1 : !widths[id];
+        card.className = page ? 'solo' : widths[id]===2 ? 'wide' : '';
+        $('board').appendChild(card);
+    });
+}
+nav.forEach((node,i) => node.onclick = () => {page=i;editing=false;render()});
+$('edit').onclick = () => {page=0;editing=!editing;render()};
+cards.forEach((card,i) => {
+    control(card,'•••','Customise '+titles[i],()=>{
+        page=0;editing=true;render();
+        $('controls').children[order.indexOf(i)].className='selected';
+        window.scrollTo(0,0);
+    }).className='more';
+});
+layout(defaults);
+
+let remaining = 1500, end = 0, interval;
+function tick() {
+    if (end) remaining = Math.max(0,Math.ceil((end-Date.now())/1000));
+    if (!remaining || !end) {clearInterval(interval);end=0}
+    $('time').textContent = pad(Math.floor(remaining/60))+':'+pad(remaining%60);
+    $('start').textContent = end ? 'Pause' : remaining===1500 ? 'Start' : remaining ? 'Resume' : 'Again';
+}
+$('start').onclick = () => {
+    if (end) end=0;
+    else {end=Date.now()+(remaining||1500)*1000; interval=setInterval(tick,1000)}
+    tick();
+};
+$('reset').onclick = () => {end=0;remaining=1500;tick()};
+function pad(n) {return ('0'+n).slice(-2)}
+function update() {
+    const now = new Date(), hour=now.getHours(), y=now.getFullYear(), m=now.getMonth();
+    $('clock').textContent=pad(hour)+':'+pad(now.getMinutes());
+    const month = 'January February March April May June July August September October November December'.split(' ')[m];
+    $('hello').textContent = 'Good '+(hour<12?'morning':hour<18?'afternoon':'evening');
+    $('date').textContent = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ')[now.getDay()]+', '+now.getDate()+' '+month;
+    $('month').textContent = month+' '+y;
+    $('days').textContent='';
+    const first=(new Date(y,m,1).getDay()+6)%7;
+    for(let i=-6-first;i<=new Date(y,m+1,0).getDate();i++){
+        const cell=document.createElement('span');
+        cell.textContent=i<=-first?'MTWTFSS'[i+6+first]:i<1?'':i;
+        cell.className=i===now.getDate()?'today':i<1?'muted':'';
+        $('days').appendChild(cell);
+    }
+    $('bars').textContent='';
+    for(const [city,offset] of [['UTC',0],['Dubai',4],['Delhi',5.5],['Tokyo',9],['Lima',-5]]){
+        const d=new Date(now.getTime()+offset*3600000);
+        const col=document.createElement('div');
+        col.textContent=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());
+        const bar=document.createElement('i');
+        bar.style.height=(5+3*d.getUTCHours())+'px';
+        col.appendChild(bar);
+        col.appendChild(document.createTextNode(city));
+        $('bars').appendChild(col);
+    }
+}
+update();
+setInterval(update,60000);
+</script>
+</body></html>

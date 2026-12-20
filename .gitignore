@@ -1,0 +1,5 @@
+/build-ferrite/
+/target/
+/.venv/
+__pycache__/
+.env

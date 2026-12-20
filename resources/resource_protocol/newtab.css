@@ -1,0 +1,81 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{min-height:100%;background:radial-gradient(ellipse at 78% 113%,#cfaee8,transparent 43%),radial-gradient(ellipse at 34% 112%,#edb7c4,transparent 42%),linear-gradient(#e6e5e5 44%,#e6e4e5 68%,#ebd8ca)}
+body{margin:auto;max-width:1300px;padding:5vh 3%;color:#353237;font:15px "Segoe UI",Arial,sans-serif;display:flex;--accent:#ec804d}
+.green{--accent:#168768}.plum{--accent:#985bba}
+button,input,textarea{font:inherit;color:inherit;border:0;background:transparent}
+button,a{cursor:pointer;border-radius:40px}
+button:hover,a:hover{background:#ffffffa8}
+aside,section,#controls{border:1px solid #ffffffdf;border-radius:34px;background:#ffffff47}
+aside{width:21%;padding:27px 17px 18px;display:flex;flex-direction:column;margin:0 2.5% 18px 0}
+h1,nav button,form,header,#edit,section a,#controls div,#links,#modes{display:flex;align-items:center}
+h1{font-size:26px;letter-spacing:-1px;margin:3px 0 48px 9px}
+.orb{display:block;width:39px;height:39px;margin-right:12px;border-radius:50%;background:radial-gradient(circle at 33% 26%,#fff7d7,#ffc8bc 28%,transparent 62%),radial-gradient(circle at 74% 65%,#e65329,#f78997 51%,#dfbde7 75%);box-shadow:0 8px 19px #dd71944f,inset 0 0 4px #fff}
+.label{font-size:11px;letter-spacing:1px;margin:0 0 14px 13px}
+button svg,form svg{width:24px;height:24px;transform:scale(.78);flex-shrink:0}
+nav button{width:100%;height:49px;padding-left:12px;margin-bottom:6px;font-size:14px}
+nav svg,#edit svg{margin-right:9px}
+.active,form,#edit,#start,.more,section a,.foot{background:linear-gradient(160deg,#fff,#ffffff99);border:1px solid white}
+.active{font-weight:600}
+.foot{margin-top:auto;border-radius:25px;padding:14px;text-align:center;font-size:12px}
+.foot b{display:block;font-size:24px;font-weight:500}
+main{flex:1;min-width:0}
+header{margin:0 0 22px}
+#modes button,#edit{font-size:13px;padding:0 15px;height:42px;border:1px solid #00000015;margin-right:6px}
+#edit{order:3;border-color:white;margin:0 0 0 10px}
+form{border-radius:40px;padding:5px 6px 5px 15px;flex:1;margin-left:3%;min-width:0}
+input{flex:1;min-width:0;padding:6px;font-size:14px}
+form button{background:var(--accent);width:32px;height:32px;padding:4px}
+form button:hover{background:#52454b}
+#board{display:flex;flex-wrap:wrap;margin:0 -9px}
+section{min-width:0;position:relative;padding:22px;width:calc(33.25% - 18px);height:230px;margin:0 9px 18px;overflow:hidden}
+.wide{width:calc(66.5% - 18px)}.solo{width:calc(100% - 18px)}
+h3{font-size:17px;font-weight:600;margin:0 0 14px;letter-spacing:-.45px}
+small{font-size:12px;color:#716976}
+.more{position:absolute;top:14px;right:14px;font-size:11px;height:30px;width:30px;padding:0}
+#links{padding:6px}
+.art{display:none;position:relative;width:55%;height:100%;overflow:hidden;border:5px solid #fff;border-radius:30px;background:radial-gradient(ellipse at 94% 20%,#ffdfef,transparent 40%),linear-gradient(160deg,#bbabc9,#c4d2ef 22%,#f8b4d1 43%,#ffe6eb 62%,#fff7f4 77%)}
+.art svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.wide .art,.solo .art{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.art .orb{position:relative;width:58px;height:58px;margin:0}
+h2{position:relative;font-size:25px;letter-spacing:-.9px;font-weight:500;margin:15px 0 25px}
+.sites{flex:1;padding:0 14px}
+section a{font-size:13px;text-decoration:none;color:inherit;padding:6px 10px;margin-top:7px}
+section b{font:700 10px/28px Arial;background:#332f36;color:white;border-radius:50%;width:28px;text-align:center;margin-right:9px}
+a:nth-of-type(2) b{background:#eae6ea;color:black;font:20px/28px Georgia}
+a:nth-of-type(3) b,.today{background:var(--accent);color:white}
+#timer{border:6px solid #fff;padding:17px;background:radial-gradient(ellipse at 100% 2%,#ffbe8c,transparent 39%),radial-gradient(ellipse at 72% 30%,#8cdb9e,transparent 46%),linear-gradient(162deg,#ffb9bf,#ffe2bf 35%,#f4fff9 77%)}
+.track{position:absolute;top:0;left:0;width:100%;height:65%;opacity:.37;pointer-events:none}
+strong{position:relative;display:block;font-size:44px;letter-spacing:-2px;font-weight:500;margin:25px 0}
+#start,#reset{padding:8px 15px;font-size:13px;margin-right:4px}
+#start{box-shadow:0 5px 15px #74627418;color:#a74620;font-weight:600}
+#reset{border:1px solid #34313720}
+#days{display:flex;flex-wrap:wrap}
+#days span{width:14.27%;text-align:center;border-radius:12px;font-size:12px;line-height:21px}
+.muted{color:#827982}
+#bars{display:flex;height:123px;align-items:flex-end}
+#bars div{width:20%;text-align:center;font-size:10px}
+#bars i{display:block;margin:7px auto;width:12px;border-radius:8px;background:linear-gradient(var(--accent),#fffc)}
+#note{background:radial-gradient(ellipse at 100% 90%,#f5bda5,transparent 45%),linear-gradient(145deg,#e4d4ef,#f2f4ff 50%,#ffe7dd);border:5px solid white;padding:18px}
+textarea{min-width:0;width:100%;display:block;resize:none;background:#ffffff82;border-radius:19px;width:100%;height:121px;padding:14px;margin-bottom:6px}
+#controls{padding:14px;margin-bottom:18px}
+#controls div{padding:4px 10px;border-radius:18px}
+#controls button{padding:6px 12px;background:#fff;margin:2px;font-size:13px}
+#controls div button:first-child{margin-left:auto}
+#controls div button:last-child,#controls div button:nth-child(3){width:75px}
+#controls .selected,#controls button:hover{background:#fff1e9}
+button:disabled{opacity:.35}
+@media(max-width:980px){
+body{padding:20px 14px}aside{padding:18px 9px}section{padding:16px}#reset,#start{padding:8px}
+#modes button,#edit{padding:0 10px}.sites{padding:0 8px}h2{font-size:21px}
+}
+@media(max-width:875px){
+aside{display:none}section{width:calc(50% - 18px)}.wide,.solo{width:calc(100% - 18px)}
+}
+@media(max-width:650px){
+header{flex-wrap:wrap}form{order:4;flex-basis:100%;margin:14px 0 0}#edit{margin-left:auto}
+section{width:calc(100% - 18px)}#controls div{padding:3px;font-size:12px}#controls div button{padding:4px}
+#controls div button:nth-child(3),#controls div button:last-child{width:48px}
+}
+@media(max-width:440px){#modes button,#edit{padding:0 8px;font-size:12px}#edit svg{display:none}h2{font-size:17px}.art{width:49%}.sites a{padding:5px}}
+
